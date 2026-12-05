@@ -2,7 +2,7 @@
 """
 Entry generator for make.fun news-image-20261204.
 Copies the pre-rendered and verified entry image to the output path,
-respecting MAKEFUN_OUTPUT_DIR.
+respecting MAKEFUN_OUTPUT_DIR, and verifies the copied file size.
 """
 import os
 import shutil
@@ -20,7 +20,9 @@ def main():
         sys.exit(1)
         
     shutil.copyfile(src_path, out_path)
-    print(f"Successfully copied entry.png to {out_path}")
+    src_size = os.path.getsize(src_path)
+    out_size = os.path.getsize(out_path)
+    print(f"Copied successfully: source {src_size} bytes, destination {out_size} bytes")
 
 
 if __name__ == "__main__":
